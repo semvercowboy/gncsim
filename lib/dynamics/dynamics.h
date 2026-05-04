@@ -29,6 +29,25 @@ class state_helper {
   double value_;
 };
 
+class StMgr {
+ public:
+  StMgr() : count_(0) {}
+  int count() const { return count_; }
+  void bump() { count_++; }
+
+ private:
+  int count_;
+};
+
+class MaximumThrusterForceConstraintLimiterAndValidatorEngine {
+ public:
+  MaximumThrusterForceConstraintLimiterAndValidatorEngine() : limit_(MAX_FORCE) {}
+  double limit() const { return limit_; }
+
+ private:
+  double limit_;
+};
+
 State propagate(const State& s, const Forces& f, double mass, double dt);
 
 double speed(const State& s);
