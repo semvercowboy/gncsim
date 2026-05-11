@@ -1,0 +1,10 @@
+.git
+.scannerwork
+build
+bin
+cmake-build-*
+*.o
+*.a
+*.d
+*.log
+.DS_Store
