@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include <vector>
 
 #include "dynamics.h"
@@ -14,6 +15,8 @@ struct TelemetryFrame {
     double x, y, z;
     double vx, vy, vz;
     double roll, pitch, yaw;
+    double target_x, target_y, target_z;
+    double target_vx, target_vy, target_vz;
     double range;
 };
 
@@ -32,5 +35,6 @@ void print_summary(Mode mode,
                    const guidance::Target& target);
 void print_last_frames(const std::vector<TelemetryFrame>& history);
 void print_range_stats(const std::vector<TelemetryFrame>& history);
+bool write_csv(const std::string& path, const std::vector<TelemetryFrame>& history);
 
 }

@@ -1,0 +1,15 @@
+{
+  "mode": "6dof",
+  "dt": 0.1,
+  "burn_time": 12.0,
+  "end_time": 30.0,
+  "nav_constant": 3.0,
+  "mass": 25.0,
+  "thrust": 700.0,
+  "inertia": [12.0, 50.0, 50.0],
+  "initial_position": [0.0, 0.0, 0.0],
+  "initial_velocity": [5.0, 3.0, -5.0],
+  "initial_attitude_deg": [5.0, 35.0, 34.0],
+  "target_position": [3000.0, 2000.0, -2500.0],
+  "target_velocity": [-20.0, 5.0, 0.0]
+}

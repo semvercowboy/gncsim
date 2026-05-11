@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 find_package(Threads REQUIRED)
+enable_testing()
 
 add_library(dynamics STATIC
     lib/dynamics/dynamics.cpp
@@ -33,6 +34,7 @@ target_link_libraries(guidance PUBLIC nav)
 
 add_library(sim STATIC
     lib/sim/loads.cpp
+    lib/sim/scenario.cpp
     lib/sim/sim.cpp
     lib/sim/telemetry.cpp
 )
@@ -55,16 +57,29 @@ set_target_properties(gncsim PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
 )
 
+add_executable(gncsim_tests
+    tests/gncsim_tests.cpp
+)
+target_link_libraries(gncsim_tests PRIVATE
+    dynamics
+    guidance
+    nav
+    sim
+)
+add_test(NAME gncsim_tests COMMAND gncsim_tests)
+
 if(MSVC)
     target_compile_options(dynamics PRIVATE /W4)
     target_compile_options(nav PRIVATE /W4)
     target_compile_options(guidance PRIVATE /W4)
     target_compile_options(sim PRIVATE /W4)
     target_compile_options(gncsim PRIVATE /W4)
+    target_compile_options(gncsim_tests PRIVATE /W4)
 else()
     target_compile_options(dynamics PRIVATE -Wall -Wextra)
     target_compile_options(nav PRIVATE -Wall -Wextra)
     target_compile_options(guidance PRIVATE -Wall -Wextra)
     target_compile_options(sim PRIVATE -Wall -Wextra)
     target_compile_options(gncsim PRIVATE -Wall -Wextra)
+    target_compile_options(gncsim_tests PRIVATE -Wall -Wextra)
 endif()

@@ -54,7 +54,8 @@ dynamics::SixDofState as_6dof(const dynamics::State& s,
 
 dynamics::Forces total_forces(const dynamics::State& s,
                               const guidance::AccelCmd& cmd,
-                              bool engine_on) {
+                              bool engine_on,
+                              const VehicleConfig& vehicle) {
     const double drag = drag_force(s, dynamics::altitude(s));
     const double v = dynamics::speed(s);
 
@@ -74,22 +75,23 @@ dynamics::Forces total_forces(const dynamics::State& s,
     double tfz = 0.0;
     const double a = std::sqrt(cmd.ax*cmd.ax + cmd.ay*cmd.ay + cmd.az*cmd.az);
     if (engine_on && a > 0.1) {
-        tfx = THRUST * cmd.ax / a;
-        tfy = THRUST * cmd.ay / a;
-        tfz = THRUST * cmd.az / a;
+        tfx = vehicle.thrust * cmd.ax / a;
+        tfy = vehicle.thrust * cmd.ay / a;
+        tfz = vehicle.thrust * cmd.az / a;
     } else if (!engine_on && v > 10.0 && a > 0.001) {
-        const double scale = MASS * std::min(a, MAX_LAT_ACCEL) / a;
+        const double scale = vehicle.mass * std::min(a, MAX_LAT_ACCEL) / a;
         tfx = scale * cmd.ax;
         tfy = scale * cmd.ay;
         tfz = scale * cmd.az;
     }
 
-    return {dfx + tfx, dfy + tfy, dfz + tfz + MASS * G};
+    return {dfx + tfx, dfy + tfy, dfz + tfz + vehicle.mass * G};
 }
 
 SixDofLoads total_loads_6dof(const dynamics::SixDofState& s,
                              const guidance::AccelCmd& cmd,
-                             bool engine_on) {
+                             bool engine_on,
+                             const VehicleConfig& vehicle) {
     const dynamics::State translational = as_3dof(s);
     const double drag = drag_force(translational, dynamics::altitude(translational));
     const double v = dynamics::speed(translational);
@@ -113,12 +115,12 @@ SixDofLoads total_loads_6dof(const dynamics::SixDofState& s,
     double tfz = 0.0;
     const double a = std::sqrt(cmd.ax*cmd.ax + cmd.ay*cmd.ay + cmd.az*cmd.az);
     if (engine_on) {
-        tfx = THRUST * bx;
-        tfy = THRUST * by;
-        tfz = THRUST * bz;
+        tfx = vehicle.thrust * bx;
+        tfy = vehicle.thrust * by;
+        tfz = vehicle.thrust * bz;
     } else if (v > 10.0 && a > 0.001) {
         constexpr double MAX_LAT_ACCEL = 30.0;
-        const double scale = MASS * std::min(a, MAX_LAT_ACCEL) / a;
+        const double scale = vehicle.mass * std::min(a, MAX_LAT_ACCEL) / a;
         tfx = scale * cmd.ax;
         tfy = scale * cmd.ay;
         tfz = scale * cmd.az;
@@ -147,7 +149,7 @@ SixDofLoads total_loads_6dof(const dynamics::SixDofState& s,
         clamp_value(ATT_KP * ez - ATT_KD * s.r, MAX_MOMENT)
     };
 
-    return {{dfx + tfx, dfy + tfy, dfz + tfz + MASS * G}, moments};
+    return {{dfx + tfx, dfy + tfy, dfz + tfz + vehicle.mass * G}, moments};
 }
 
 }

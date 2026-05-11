@@ -13,7 +13,9 @@ AccelCmd proportional_nav(const nav::NavState& nav, const Target& tgt, double N)
 
     double lx = rx/r, ly = ry/r, lz = rz/r;
 
-    double vx = nav.vel[0], vy = nav.vel[1], vz = nav.vel[2];
+    double vx = nav.vel[0] - tgt.vx;
+    double vy = nav.vel[1] - tgt.vy;
+    double vz = nav.vel[2] - tgt.vz;
     double v_mag = std::sqrt(vx*vx + vy*vy + vz*vz);
     if (v_mag < 0.1) return {0.0, 0.0, 0.0};
 

@@ -2,6 +2,7 @@
 
 #include "dynamics.h"
 #include "guidance.h"
+#include "scenario.h"
 
 namespace sim {
 
@@ -17,9 +18,11 @@ dynamics::SixDofState as_6dof(const dynamics::State& s,
                               double yaw);
 dynamics::Forces total_forces(const dynamics::State& s,
                               const guidance::AccelCmd& cmd,
-                              bool engine_on);
+                              bool engine_on,
+                              const VehicleConfig& vehicle);
 SixDofLoads total_loads_6dof(const dynamics::SixDofState& s,
                              const guidance::AccelCmd& cmd,
-                             bool engine_on);
+                             bool engine_on,
+                             const VehicleConfig& vehicle);
 
 }

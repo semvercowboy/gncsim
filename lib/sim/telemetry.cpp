@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <thread>
@@ -127,6 +128,26 @@ void print_range_stats(const std::vector<TelemetryFrame>& history) {
 
     std::cout << "\nMin range to target : " << min_range << " m\n";
     std::cout << "Telem frames logged : " << g_telem_count << "\n";
+}
+
+bool write_csv(const std::string& path, const std::vector<TelemetryFrame>& history) {
+    std::ofstream out(path);
+    if (!out) return false;
+
+    out << "t,x,y,z,vx,vy,vz,roll,pitch,yaw,"
+        << "target_x,target_y,target_z,target_vx,target_vy,target_vz,range\n";
+    out << std::fixed << std::setprecision(6);
+    for (const auto& f : history) {
+        out << f.t << ','
+            << f.x << ',' << f.y << ',' << f.z << ','
+            << f.vx << ',' << f.vy << ',' << f.vz << ','
+            << f.roll << ',' << f.pitch << ',' << f.yaw << ','
+            << f.target_x << ',' << f.target_y << ',' << f.target_z << ','
+            << f.target_vx << ',' << f.target_vy << ',' << f.target_vz << ','
+            << f.range << '\n';
+    }
+
+    return static_cast<bool>(out);
 }
 
 }

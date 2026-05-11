@@ -4,7 +4,8 @@
 namespace guidance {
 
 struct Target {
-    double x, y, z;  // NED position (m)
+    double x, y, z;     // NED position (m)
+    double vx, vy, vz;  // NED velocity (m/s)
 };
 
 struct AccelCmd {
